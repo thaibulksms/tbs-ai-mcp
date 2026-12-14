@@ -1,14 +1,15 @@
 {
   "name": "thaibulksms",
-  "description": "ThaiBulkSMS plugin: SMS, OTP and email for your assistant",
+  "description": "Read ThaiBulkSMS account data and, after you confirm, send SMS, OTP and email, run campaigns, change settings, delete records and spend credit.",
   "owner": {
-    "name": "ThaiBulkSMS"
+    "name": "1Moby",
+    "url": "https://www.thaibulksms.com"
   },
   "plugins": [
     {
       "name": "thaibulksms",
       "source": "./",
-      "description": "Use ThaiBulkSMS account, campaign, SMS, OTP and email tools within your connected permissions."
+      "description": "Read ThaiBulkSMS account data and, after you confirm, send SMS, OTP and email, run campaigns, change settings, delete records and spend credit."
     }
   ]
 }

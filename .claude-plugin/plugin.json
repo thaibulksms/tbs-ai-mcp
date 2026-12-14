@@ -1,11 +1,13 @@
 {
   "name": "thaibulksms",
-  "version": "1.0.12",
-  "description": "Use ThaiBulkSMS account, campaign, SMS, OTP and email tools within your connected permissions.",
+  "version": "1.1.0",
+  "description": "Read ThaiBulkSMS account data and, after you confirm, send SMS, OTP and email, run campaigns, change settings, delete records and spend credit.",
   "author": {
-    "name": "ThaiBulkSMS"
+    "name": "1Moby",
+    "url": "https://www.thaibulksms.com"
   },
   "homepage": "https://ai.thaibulksms.com",
+  "license": "MIT",
   "icon": "./assets/icon-1024.png",
   "documentationUrl": "https://ai.thaibulksms.com",
   "supportUrl": "https://www.thaibulksms.com/contact-us/",
@@ -13,7 +15,6 @@
   "termsOfServiceUrl": "https://ai.thaibulksms.com/terms",
   "displayName": "ThaiBulkSMS",
   "repository": "https://github.com/thaibulksms/tbs-ai-mcp",
-  "license": "MIT",
   "keywords": [
     "sms",
     "otp",

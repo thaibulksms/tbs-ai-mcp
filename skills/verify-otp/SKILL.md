@@ -1,38 +1,37 @@
 ---
 name: verify-otp
-description: Use when a user explicitly requests a ThaiBulkSMS business OTP or provides a business OTP PIN for verification.
+description: Use when a user requests a ThaiBulkSMS business OTP, needs a recipient verification link, or asks for its verification status. Requesting an OTP sends a real message to one phone number and spends credit, only when the user asks for it.
 ---
 
-Use `request_otp`, `verify_otp`, `get_otp_options` and `get_operation_status`.
-They need the OTP channel, prepared at OAuth consent or provided by an AI key
-pair. If the OTP channel is missing, follow "If a channel is not ready" in
-get-started; do not ask for keys. An SMS channel cannot replace it. Never send
-an OTP merely to test a connection.
+The code belongs only in the recipient's browser. Never ask for it, echo it,
+place it in a tool call, store it or relay it through the account owner. If a
+code is pasted in chat, do not use or repeat it; direct the recipient to the
+verification link. Account login MFA is handled only by the normal sign-in
+browser and is outside this business OTP workflow.
 
-Read `get_otp_options` first: the application fixes its sender, template, brand,
-PIN length and expiry, and `request_otp` cannot override them. To use a different
-sender or template, change the OTP application with the dashboard skill, then
-read the options again. Never generate a PIN locally or switch to SMS instead.
-The end user reads the PIN on their phone; pass it with the returned token to
-`verify_otp`. Never ask the account owner for the PIN unless they are that user.
+Read `get_otp_options` when needed. The selected OTP application's sender,
+template, brand, code length and expiry are fixed; a request cannot override
+them. If the channel is missing, follow get-started. Never generate a code or
+send a normal SMS to substitute for business OTP. Never send merely to test.
 
-For explicit request intent, establish the exact phone and call `request_otp`
-with one UUID `operation_id`. Return the token/reference, never a generated PIN.
-Acceptance does not prove delivery; if the user reports no SMS, call
-`get_delivery_status` with `channel: otp` and the phone as `recipient` before
-requesting again.
+For explicit send intent, establish the exact phone and use `request_otp` with
+one UUID `operation_id`. It spends OTP credit. Preserve that UUID and identical
+arguments; reconcile an uncertain request with `get_operation_status` and
+`tool_name="request_otp"`, never a replacement UUID or automatic resend.
+Acceptance is not delivery; use `get_delivery_status` with `channel: otp` and
+the recipient when necessary.
 
-Verify only tokens returned by this AI service's request operation, with the
-same actor, client and full OTP application pair. External tokens are unsupported
-even with a valid pair. Bindings last at most one hour and no longer than login.
-Preserve a user-entered PIN such as `"001234"` as a string; pass it only to
-`verify_otp` with the returned token and its own stable UUID operation ID.
-Do not echo or persist the PIN. This workflow never handles Account login MFA.
+After an accepted request, call `open_otp_verification` with its returned
+challenge `token`. Give the returned `verification_url` to the intended
+recipient. They can open it without a ThaiBulkSMS account, enter the code on
+that first-party page and complete verification there. Do not ask the owner to
+collect another person's code. Creating a link does not send a new message.
 
-Request and verification can consume credit or attempt state. Never retry
-transparently. For an uncertain result, use `get_operation_status` with the
-original `tool_name` and `operation_id`; do not generate a replacement operation.
-Report generic rejection accurately rather than guessing wrong-PIN versus expiry.
-On429, wait; no automatic verification or request retry is authorized.
-
-Tool inputs: `request_otp` takes `phone` and `operation_id`; `verify_otp` takes `token`, `pin` and `operation_id`.
+Use `get_otp_verification_status` with `verification_id` for the result. Links
+expire within ten minutes, remain bound to the original account grant and OTP
+application, and allow at most five explicit browser attempts. Reopening a link
+does not reset attempts. `outcome_unknown` requires reconciliation with the
+originating business service; never resubmit or request a fresh link to retry.
+The link grants no account access, new send or arbitrary-token verification.
+Report rejection without guessing whether the cause is an incorrect or expired
+code. Only a separate explicit request can authorize a new OTP send.
