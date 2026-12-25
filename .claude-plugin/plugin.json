@@ -1,7 +1,7 @@
 {
   "name": "thaibulksms",
-  "version": "1.1.0",
-  "description": "Read ThaiBulkSMS account data and, after you confirm, send SMS, OTP and email, run campaigns, change settings, delete records and spend credit.",
+  "version": "1.2.0",
+  "description": "Read ThaiBulkSMS account data, send SMS, OTP and email, run campaigns, manage contacts and templates, delete records and spend message credit.",
   "author": {
     "name": "1Moby",
     "url": "https://www.thaibulksms.com"
@@ -9,7 +9,7 @@
   "homepage": "https://ai.thaibulksms.com",
   "license": "MIT",
   "icon": "./assets/icon-1024.png",
-  "documentationUrl": "https://ai.thaibulksms.com",
+  "documentationUrl": "https://ai.thaibulksms.com/en/claude",
   "supportUrl": "https://www.thaibulksms.com/contact-us/",
   "privacyPolicyUrl": "https://ai.thaibulksms.com/privacy",
   "termsOfServiceUrl": "https://ai.thaibulksms.com/terms",

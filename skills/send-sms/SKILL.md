@@ -1,68 +1,44 @@
 ---
 name: send-sms
-description: Use when preparing, scheduling or sending one ThaiBulkSMS SMS, checking sender or credit, or reconciling a rejected or uncertain SMS result. Its send tools send a real message to one phone number and spend credit, only after the user confirms.
+description: Use when preparing, scheduling or sending one ThaiBulkSMS SMS, choosing a sender or credit type, cancelling a scheduled SMS, or checking an SMS result. Its send tools send a real message to one phone number and spend credit.
 ---
 
-Two paths can send SMS:
+## Before sending
 
-| Path | When | Tools |
-| --- | --- | --- |
-| Direct SMS | OAuth (channel prepared at consent) | `get_sms_options`, `get_sms_credit` → `send_sms` |
-| Console SMS | OAuth only, no SMS channel needed | `get_my_credit`, `list_my_sms_senders` → `preview_sms_campaign` → confirm → `create_sms_campaign` |
+Agree on the phone number, the message and, for a scheduled message, the date,
+time and time zone. A request to write or improve a text is not a request to
+send it. Keep Thai text exactly as given.
 
-Prefer direct SMS when it is available. If a direct tool reports the SMS channel
-is missing, follow "If a channel is not ready" in get-started; do not ask for
-keys.
+`send_sms` needs `recipient` (one phone number) and either `message` or
+`template_id` with its `template_values`. `sender`, `sender_id` and `force`
+(credit type: `standard` or `corporate`) are optional; without them the account's
+defaults are used and the result reports both. `get_sms_options` lists the
+approved senders, credit types and templates, and `get_my_credit` the balances.
 
-For the Console path, call `get_my_credit` and `list_my_sms_senders`; select an
-approved sender in the chosen credit group and ask when the credit choice is
-unclear. Do not assume that an OTP-only sender is approved for normal SMS.
-Use `preview_sms_campaign` with `recipient` to prepare one SMS; a campaign to
-saved contact groups is in the campaigns skill. Review the
-returned balance, credit cost, recipient, sender and message with the user;
-only with explicit send intent call `create_sms_campaign` using that preview ID
-and a separate stable UUID. No SMS API key is needed for this Console path.
-If a Console submission is uncertain, check the original operation status and
-reconcile before sending again.
+A schedule is an RFC 3339 time with its offset, for example
+`2027-01-15T09:00:00+07:00` for 09:00 in Bangkok.
 
-For draft-only intent, compose text without calling a mutation. For an explicit
-send, establish the one recipient, message, approved sender and schedule. For direct SMS,
-use `get_sms_credit` and `list_sms_senders` when needed. Preserve
-Thai text exactly; one phone number per send,1000 message characters and an
-11-character sender. Ask for missing task details, never credentials in chat.
+## Without an SMS channel
 
-Every send goes to exactly one phone number. A list of numbers is never
-accepted, by any tool. To reach several people, use the campaigns skill, which
-sends to contact groups already saved in the account.
+If `send_sms` reports that the channel is not connected, one SMS can go out as a
+campaign with the account sign-in alone: `list_my_sms_senders`, then
+`preview_sms_campaign` with `recipient`, then `create_sms_campaign` with the
+returned `preview_id`. The preview shows the cost and the remaining balance.
 
-Resolve a schedule to future RFC3339 with explicit timezone. Bangkok is +07:00;
-for example, a reviewed local09:00 is `T09:00:00+07:00` on the agreed date.
-An ambiguous timezone/date requires clarification before sending. If the user
-selects STANDARD billing, `send_sms.force` is `standard`; CORPORATE is `corporate`.
-Omitted force follows the existing account setting; never silently switch balances.
+Several people are reached through contact groups: see the campaigns skill.
 
-A direct `send_sms` needs only `recipient` (one phone number) and either `message` or `template_id`
-with exactly its named `template_values` (for example
-`{"CUSTOMER_NAME":"Somchai","ORDER_NUMBER":"A123"}`); a message and a template are mutually
-exclusive. `sender`, `sender_id` and `force` are optional. Leave them out and the
-account's default credit type and default sender are used; the result reports
-both. Pass `sender` or `sender_id` only when the user named a sender, and
-`force` only when they chose a credit type. `get_sms_options` shows the
-defaults and the approved choices; read it when the user wants to choose, not
-as a required step. Tell the user which sender and credit type will be used,
-and review the content and credit before sending. To add or change senders or templates, use the dashboard
-skill.
+## After sending
 
-Generate one random UUID v4 `operation_id` for the intended `send_sms` and retain it across
-retries/reconnection with identical arguments. Show the returned operation ID.
+`operation_id` is a new UUID for each intended message. Repeating a call with the
+same one returns the first result and does not send twice.
 
-| Result | Next action |
+| Result | Meaning |
 | --- | --- |
-| accepted | Report acceptance ID/credit; delivery remains unproven. To confirm, call `get_delivery_status` with `channel: sms` and the `message_id` |
-| rejected | Report the rejected number and the reason; do not send again without a new request |
-| in_progress / outcome_unknown | Call `get_operation_status` with `tool_name="send_sms"` and the original `operation_id`; reconcile without resending |
-| conflict | Resolve changed input; never replace an uncertain operation with a new ID |
+| accepted | ThaiBulkSMS took the message. Delivery is separate: `get_delivery_status` with `channel` `sms` and the `message_id`, after about a minute |
+| rejected | Nothing was sent. The result says why |
+| rate limit reached | Nothing was sent. A later attempt needs a new `operation_id`, and a campaign a new preview |
+| outcome unknown | It may have been sent. `get_operation_status` with the same `operation_id`, and `get_delivery_status`, show what happened. A new `operation_id` could send it twice |
 
-“Retry unknown A with a new ID” still requires reconciliation, not another send.
-
-A new send to a rejected number needs a separate explicit request and review.
+A scheduled SMS is listed by `dashboard_list_scheduled_sms_api_messages` and
+cancelled with `preview_dashboard_cancel_scheduled_sms_api_messages`, then
+`dashboard_cancel_scheduled_sms_api_messages`.

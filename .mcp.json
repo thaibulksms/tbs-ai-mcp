@@ -2,7 +2,7 @@
   "mcpServers": {
     "thaibulksms": {
       "type": "http",
-      "url": "https://ai.thaibulksms.com/mcp"
+      "url": "https://ai.thaibulksms.com/mcp/claude"
     }
   }
 }

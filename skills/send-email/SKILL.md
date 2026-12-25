@@ -1,40 +1,24 @@
 ---
 name: send-email
-description: Use when drafting or sending ThaiBulkSMS email, choosing campaign versus transactional mail, or checking available mail capability. Its send tools send a real email to one address and spend credit, only after the user confirms.
+description: Use when drafting or sending one transactional ThaiBulkSMS email, choosing its sender, or checking whether it was delivered or opened. Its send tool sends a real email to one address and spends credit.
 ---
 
-Transactional email uses the mail channel, prepared at OAuth consent through account OAuth. If `send_email` reports the mail channel is missing, follow
-"If a channel is not ready" in get-started; do not ask for keys. Email to many
-people is a campaign to contact groups already saved in the account; use the
-campaigns skill. A list of addresses is never accepted, by any tool.
+`send_email` sends one HTML email to one address. It needs `mail_to` (an object
+with `email` and an optional `name`), `subject` and `html`. The sender is
+optional: without `sender_id` or `mail_from` the account's default sender is used
+and the result reports it. `get_mail_options` lists the approved senders and
+`get_my_credit` the email credit.
 
-`send_email` needs no sender: leave out `mail_from` and `sender_id` and the
-account's default sender is used; the result reports it. Pass `sender_id` or
-`mail_from` only when the user asked for a particular sender, choosing from
-`get_mail_options`. Check `get_mail_credit` first. Do not ask the user to type a
-From address; never invent an address or create a sender.
+A request to draft an email is not a request to send it. Agree on the address,
+subject and content first, and keep Thai text exactly as given. Attachments are
+not supported.
 
-| Capability | Workflow |
-| --- | --- |
-| Mail channel (OAuth) | `get_mail_options`, `get_mail_credit` → `send_email` for one transactional email |
-| Account OAuth | Console email campaign: owned sender/template, separate draft/update/submit (see campaigns) |
+Email to several people is a campaign to contact groups saved in the account: see
+the campaigns skill.
 
-For draft-only intent, compose without sending. An explicitly requested persisted
-Console draft uses `create_email_campaign`; it does not submit. Its recipients
-are saved contact groups, chosen as the campaigns skill describes; only explicit send intent permits
-`submit_email_campaign` with the reviewed `expected_revision`. Transactional mail always
-needs the mail channel; account login alone does not authorize it. Discover the campaign tool descriptions for their state details.
+`operation_id` is a new UUID for each intended email. Repeating a call with the
+same one returns the first result and does not send twice. If the outcome is
+unknown, `get_operation_status` with that `operation_id` shows what happened.
 
-For transactional send, establish one approved `mail_from` contact and one `mail_to` contact
-(each is an object with `email` and optional `name`), `subject` up to256 characters, and inline `html`
-up to256KiB. `send_email` is email-only: no attachments, URL fetching, template
-selection, SMTP mode or internal provider credentials. If attachments are required,
-explain the unsupported requirement before sending anything.
-
-Preserve Thai content. Assign one UUID `operation_id` per intended write and
-retain identical arguments through reconnects. Drafting alone never authorizes
-sending. Report accepted IDs/credit without claiming delivery; to confirm it, call
-`get_delivery_status` with `channel: email` for status, opens and clicks. For uncertain
-results, call `get_operation_status` with the original `tool_name` and
-`operation_id`; reconcile without a fresh ID or automatic resend. Enter secrets
-only through the client's secure setup or OAuth browser, never chat.
+Accepted does not mean delivered. `get_delivery_status` with `channel` `email` and
+the recipient or `message_id` reports delivery, opens and clicks.

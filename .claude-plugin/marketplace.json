@@ -1,6 +1,6 @@
 {
   "name": "thaibulksms",
-  "description": "Read ThaiBulkSMS account data and, after you confirm, send SMS, OTP and email, run campaigns, change settings, delete records and spend credit.",
+  "description": "Read ThaiBulkSMS account data, send SMS, OTP and email, run campaigns, manage contacts and templates, delete records and spend message credit.",
   "owner": {
     "name": "1Moby",
     "url": "https://www.thaibulksms.com"
@@ -9,7 +9,7 @@
     {
       "name": "thaibulksms",
       "source": "./",
-      "description": "Read ThaiBulkSMS account data and, after you confirm, send SMS, OTP and email, run campaigns, change settings, delete records and spend credit."
+      "description": "Read ThaiBulkSMS account data, send SMS, OTP and email, run campaigns, manage contacts and templates, delete records and spend message credit."
     }
   ]
 }
