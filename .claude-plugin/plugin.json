@@ -1,6 +1,6 @@
 {
   "name": "thaibulksms",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Read ThaiBulkSMS account data, send SMS, OTP and email, run campaigns, manage contacts and templates, delete records and spend message credit.",
   "author": {
     "name": "1Moby",
@@ -11,8 +11,8 @@
   "icon": "./assets/icon-1024.png",
   "documentationUrl": "https://ai.thaibulksms.com/en/claude",
   "supportUrl": "https://www.thaibulksms.com/contact-us/",
-  "privacyPolicyUrl": "https://ai.thaibulksms.com/privacy",
-  "termsOfServiceUrl": "https://ai.thaibulksms.com/terms",
+  "privacyPolicyUrl": "https://ai.thaibulksms.com/en/privacy",
+  "termsOfServiceUrl": "https://ai.thaibulksms.com/en/terms",
   "displayName": "ThaiBulkSMS",
   "repository": "https://github.com/thaibulksms/tbs-ai-mcp",
   "keywords": [

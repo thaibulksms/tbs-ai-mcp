@@ -23,8 +23,9 @@ what Claude can see and do.
 
 ## How actions run
 
-Claude asks for approval before it calls a tool, according to your settings in
-Claude. Check the recipient, content, sender and time before you approve.
+Whether Claude asks you before it calls a tool depends on your settings in Claude.
+Keep approval on for tools that send, spend credit or delete, and check the
+recipient, content, sender and time before you approve.
 
 SMS campaigns, and the `dashboard_` tools that change data, run only from a
 stored preview, which lasts ten minutes and is used once. Sends to one recipient,
@@ -101,7 +102,7 @@ These change what is queued to send. (1 tool)
 
 ### Deletes records
 
-Deletions are permanent. (6 tools)
+These tools cannot restore a deleted record. (6 tools)
 
 - `dashboard_delete_contact_group`: Delete contact group (prepared by `preview_dashboard_delete_contact_group`) **[DELETES]**
 - `dashboard_delete_contact_profile`: Delete contact profile (prepared by `preview_dashboard_delete_contact_profile`) **[DELETES]**
@@ -202,7 +203,7 @@ servers, and it reads no files or environment variables.
 What you ask Claude to send or save (recipients, message text, email content,
 contacts) goes to ThaiBulkSMS to carry out the request. Results can include the
 phone numbers and email addresses of your contacts. See the
-[privacy notice](https://ai.thaibulksms.com/privacy).
+[privacy notice](https://ai.thaibulksms.com/en/privacy).
 
 ## Security
 
@@ -212,13 +213,13 @@ privately through [ThaiBulkSMS support](https://www.thaibulksms.com/contact-us/)
 ## Links
 
 - Guide: https://ai.thaibulksms.com/en/claude
-- Privacy: https://ai.thaibulksms.com/privacy
-- Terms: https://ai.thaibulksms.com/terms
+- Privacy: https://ai.thaibulksms.com/en/privacy
+- Terms: https://ai.thaibulksms.com/en/terms
 - Support: https://www.thaibulksms.com/contact-us/
 
 ## License
 
 The files in this repository are released under the [MIT License](LICENSE).
 The ThaiBulkSMS service they connect to is a separate commercial service,
-covered by its own [terms](https://ai.thaibulksms.com/terms); its source code is not part of this
+covered by its own [terms](https://ai.thaibulksms.com/en/terms); its source code is not part of this
 repository.

@@ -20,8 +20,8 @@ Every `dashboard_` tool that changes something runs from a stored preview:
    `preview_id`, and changes nothing.
 2. Tell the user what will change. For a deletion, name the record: these tools
    cannot restore it.
-3. When they agree, call `dashboard_create_contact_group` with that `preview_id`,
-   `confirmed` set to true and a new UUID `operation_id`.
+3. When they agree, call `dashboard_create_contact_group` with that `preview_id`
+   and a new UUID `operation_id`.
 
 A preview lasts ten minutes and is used once. Repeating a call with the same
 `operation_id` returns the first result. If the outcome is unknown,
